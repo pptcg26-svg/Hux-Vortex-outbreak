@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#060c24">
+  <title>Hux • Vortex Outbreak</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/title.png" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="type.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<main id="game">
+  <div id="title">
+    <div id="landscape"><img src="assets/title.png" alt="" draggable="false"><canvas id="sky"></canvas></div>
+    <section id="menu" aria-label="Main menu">
+      <h1 aria-label="Hux Vortex Outbreak"><span id="logo"></span><span id="subtitle"></span></h1>
+      <div class="actions">
+        <button class="action primary" id="start"><i data-icon="play"></i><span data-type>Start run</span></button>
+        <button class="action" id="guide"><i data-icon="pad"></i><span data-type>How to play</span></button>
+      </div>
+      <div id="best"><i data-icon="cup"></i><span data-type>Best</span><span id="record"></span></div>
+    </section>
+  </div>
+  <section id="play" hidden aria-label="Vortex Outbreak platform game">
+    <canvas id="world" aria-label="Jump between islands, collect three gold shards, then enter the vortex."></canvas>
+    <div id="hud">
+      <div id="vitals">
+        <div id="hearts"></div>
+        <div id="charge"><i data-icon="bolt"></i><div><b></b></div></div>
+      </div>
+      <div id="stats">
+        <div id="points"></div>
+        <div id="count"><span id="stage"></span><div id="gems"></div></div>
+      </div>
+    </div>
+    <div id="notice" role="status"></div>
+    <div id="touch">
+      <div><button data-key="left" aria-label="Move left"><i data-icon="left"></i></button><button data-key="right" aria-label="Move right"><i data-icon="right"></i></button></div>
+      <div><button data-key="dash" aria-label="Dash"><i data-icon="dash"></i></button><button data-key="jump" aria-label="Jump"><i data-icon="jump"></i></button></div>
+    </div>
+  </section>
+  <nav aria-label="Game options">
+    <button id="pause" class="square" aria-label="Pause" title="Pause (P)" hidden><i data-icon="pause"></i></button>
+    <button id="audio" class="square" aria-label="Mute sound" title="Mute sound (M)"><i data-icon="sound"></i></button>
+    <button id="fullscreen" class="square" aria-label="Full screen" title="Full screen (F)"><i data-icon="expand"></i></button>
+  </nav>
+  <dialog id="panel" aria-labelledby="heading">
+    <div id="inside">
+      <button id="close" class="square" aria-label="Close"><i data-icon="close"></i></button>
+      <div id="badge"></div>
+      <h2 id="heading"></h2>
+      <div id="instructions">
+        <p>Find all <strong>3 golden shards</strong> to open each vortex. Jump into it to seal the rift.</p>
+        <div class="keys"><span>Move</span><div><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd></div></div>
+        <div class="keys"><span>Double jump</span><div><kbd>Space</kbd> twice</div></div>
+        <div class="keys"><span>Dash</span><div><kbd>Shift</kbd> or <kbd>X</kbd></div></div>
+        <div class="keys"><span>Pause</span><div><kbd>P</kbd> or <kbd>Esc</kbd></div></div>
+        <p class="touch-info">Use the arrows to move. Tap ↑ twice to double jump. Tap » to dash.</p>
+        <p class="tip">Stomp on bats or dash through them. Jump over spikes. Each shard saves your place and restores one heart.</p>
+      </div>
+      <div id="results"></div>
+      <div class="actions">
+        <button id="next" class="action primary"></button>
+        <button id="back" class="action"></button>
+      </div>
+    </div>
+  </dialog>
+</main>
+</body>
+</html>
